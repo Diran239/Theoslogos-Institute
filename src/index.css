@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #141414;
+  --bg-card: #1a1816;
+  --accent-gold: #c9a84c;
+  --accent-gold-muted: #8b6f34;
+  --accent-cream: #f5edd6;
+  --text-primary: #f0e8d5;
+  --text-secondary: #a89880;
+  --text-muted: #665c50;
+  --border-subtle: rgba(201, 168, 76, 0.15);
+  --border-accent: rgba(201, 168, 76, 0.45);
+  --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-primary font-body text-text-primary antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: var(--accent-cream);
+  }
+}
+
+@layer components {
+  .gold-divider {
+    @apply mx-auto h-px w-full max-w-xs bg-accent-gold opacity-40;
+  }
+
+  .gold-divider-wide {
+    @apply h-px w-full bg-accent-gold opacity-40;
+  }
+
+  .section-padding {
+    @apply px-5 py-16 md:px-8 md:py-24 lg:px-12;
+  }
+
+  .page-container {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .drop-cap::first-letter {
+    @apply float-left mr-2 mt-1 font-display text-5xl font-semibold leading-none text-accent-gold;
+  }
+
+  .label-caps {
+    @apply font-label text-xs font-semibold uppercase tracking-[0.25em] text-accent-gold;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-gold;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-sm bg-accent-gold px-6 py-3 font-label text-xs font-semibold uppercase tracking-[0.15em] text-bg-primary transition-all duration-300 hover:bg-accent-cream hover:shadow-gold;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-sm border border-accent bg-transparent px-6 py-3 font-label text-xs font-semibold uppercase tracking-[0.15em] text-accent-gold transition-all duration-300 hover:border-accent-gold;
+    @apply hover:bg-[rgba(201,168,76,0.1)];
+  }
+
+  .input-field {
+    @apply w-full rounded-sm border border-subtle bg-bg-secondary px-4 py-3 font-body text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.3)];
+  }
+
+  .pull-quote {
+    @apply font-display text-2xl italic leading-relaxed text-accent-cream md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .border-subtle {
+    border-color: var(--border-subtle);
+  }
+
+  .border-accent {
+    border-color: var(--border-accent);
+  }
+}
